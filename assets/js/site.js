@@ -27,7 +27,18 @@ async function load(){
   try{const r=await fetch('/api/content',{cache:'no-store'});if(r.ok&&(r.headers.get('content-type')||'').includes('json')){const j=await r.json();if(j&&j.site)return j}}catch(_){}
   const r=await fetch(BASE+'data/content.json',{cache:'no-store'});return r.json();
 }
-const wa=t=>'https://wa.me/'+String(C.site.whatsapp||'').replace(/\D/g,'')+(t?'?text='+encodeURIComponent(t):'');
+// WhatsApp numarası: 0544..., 544..., +90 544... hepsi 905441832020 biçimine çevrilir
+const waNum=()=>{let d=String(C.site.whatsapp||C.site.phone||'').split(/[-–,/]/)[0].replace(/\D/g,'');if(d.startsWith('00'))d=d.slice(2);if(d.startsWith('0'))d='9'+d;if(d.length===10&&d[0]==='5')d='90'+d;return d};
+const wa=t=>'https://wa.me/'+waNum()+(t?'?text='+encodeURIComponent(t):'');
+// Telefonda (Instagram içi tarayıcı dahil) WhatsApp uygulamasını doğrudan aç
+document.addEventListener('click',e=>{
+  const a=e.target.closest&&e.target.closest('a[href^="https://wa.me/"]');if(!a)return;
+  const ua=navigator.userAgent,android=/Android/i.test(ua),ios=/iPhone|iPad|iPod/i.test(ua);if(!android&&!ios)return;
+  e.preventDefault();const u=new URL(a.href),num=u.pathname.replace(/\D/g,''),txt=u.searchParams.get('text')||'';
+  if(android){location.href='intent://send/?phone='+num+'&text='+encodeURIComponent(txt)+'#Intent;scheme=whatsapp;S.browser_fallback_url='+encodeURIComponent(a.href)+';end';return}
+  const t0=Date.now();location.href='whatsapp://send?phone='+num+'&text='+encodeURIComponent(txt);
+  setTimeout(()=>{if(!document.hidden&&Date.now()-t0<2500)location.href=a.href},1400);
+});
 function stars(n){n=Math.max(0,Math.min(5,Math.round(+n||0)));return h('span',{class:'stars','aria-label':n+' / 5 yıldız'},'★'.repeat(n),h('span',{class:'off','aria-hidden':'true'},'★'.repeat(5-n)))}
 
 /* açık mı: "Pazartesi – Cumartesi" / "08:30 – 18:30" satırlarından */
