@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oscar Garage | Denizli PPF Kaplama Merkezi</title>
+<meta name="description" content="Denizli Merkezefendi'de COLIN PPF ile şeffaf, mat ve renkli boya koruma filmi uygulaması, renk değişimi ve detaylı bakım. Randevu için WhatsApp: 0533 141 58 98.">
+<meta property="og:title" content="Oscar Garage | Denizli PPF Kaplama Merkezi">
+<meta property="og:description" content="Renk değiştirir, boyayı korur. Denizli'de PPF kaplama, renk değişimi ve detaylı bakım.">
+<meta property="og:image" content="assets/intro/v1.jpg">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#07090c">
+<link rel="icon" href="assets/img/favicon.png">
+<link rel="canonical" href="https://www.oscargarage.com.tr/">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sinematik bir showroom açılışı, sessiz ve gösterişli
+   IDEA: karanlık stüdyoda görseldeki üç tavan lambası tek tek yanıyor, araba ışığın içinden çıkıyor, sonra kamera etrafında turluyor
+   PICTURE: tam ekran araç görselleri, lamba ışıklarıyla açılan karanlık maske, far parlaması, parlama süpürmesi
+   COLOUR and TYPE: zifiri siyah, buz beyazı ışık, turuncu vurgu; Russo One + Inter
+   LAYOUT: tam ekran sahne, marka altta, açı seçici en altta, kontroller köşelerde */
+:root{color-scheme:dark;--ink:#EEF3FA;--acc:#E3B341}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0;background:#07090c;color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#stage{position:relative;height:100svh;min-height:520px;overflow:hidden;contain:paint;background:#000;cursor:pointer;touch-action:pan-y;user-select:none}
+#stage.go{cursor:default}
+#stage.s6{cursor:grab}
+#stage.dragging{cursor:grabbing}
+#stage.dragging .shot{transition:none!important}
+/* görselle aynı oranda kutu: yatay ekranda kaplar, dikey ekranda sığar */
+.box{position:absolute;left:50%;top:50%;width:max(100vw,calc(100vh*1.791));aspect-ratio:1920/1072;transform:translate(-50%,-50%)}
+@media (orientation:portrait){.box{width:100vw;top:42%}}
+.shot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.1s ease}
+.shot.act{opacity:1}
+.dark{position:absolute;inset:-2px;background:#000;pointer-events:none;
+  -webkit-mask-image:radial-gradient(ellipse at 14.4% 4%,transparent var(--r0),#000 calc(var(--r0) + 22%)),radial-gradient(ellipse at 50.3% 4%,transparent var(--r1),#000 calc(var(--r1) + 22%)),radial-gradient(ellipse at 85.8% 4%,transparent var(--r2),#000 calc(var(--r2) + 22%));
+  -webkit-mask-composite:source-in;mask-image:radial-gradient(ellipse at 14.4% 4%,transparent var(--r0),#000 calc(var(--r0) + 22%)),radial-gradient(ellipse at 50.3% 4%,transparent var(--r1),#000 calc(var(--r1) + 22%)),radial-gradient(ellipse at 85.8% 4%,transparent var(--r2),#000 calc(var(--r2) + 22%));
+  mask-composite:intersect;--r0:-30%;--r1:-30%;--r2:-30%;transition:opacity 1.6s}
+#stage.s4 .dark{opacity:0}
+.lampglow{position:absolute;top:5.9%;width:16%;aspect-ratio:2/1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(235,244,255,.9),rgba(205,225,255,.25) 45%,transparent);mix-blend-mode:screen;opacity:0;pointer-events:none}
+.flash{position:absolute;width:13%;aspect-ratio:1;transform:translate(-50%,-50%) scale(.4);border-radius:50%;background:radial-gradient(closest-side,#fff,rgba(214,232,255,.55) 35%,transparent);mix-blend-mode:screen;opacity:0;pointer-events:none}
+#stage.s5 .flash{animation:hl 1.6s ease-out forwards}
+#stage.alt .flash{opacity:0!important;animation:none}
+@keyframes hl{0%{opacity:0;transform:translate(-50%,-50%) scale(.3)}25%{opacity:1;transform:translate(-50%,-50%) scale(1.2)}100%{opacity:.55;transform:translate(-50%,-50%) scale(.8)}}
+.sweep{position:absolute;top:0;bottom:0;left:-30%;width:22%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.22),transparent);mix-blend-mode:screen;transform:translateX(-100%) skewX(-14deg);pointer-events:none}
+#stage.s5 .sweep{animation:sw 1.8s .3s ease-in-out forwards}
+@keyframes sw{to{transform:translateX(720%) skewX(-14deg)}}
+.cut{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;mix-blend-mode:screen}
+.cut.on{animation:cut .45s ease-out}
+@keyframes cut{0%{opacity:.35}100%{opacity:0}}
+.vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 90% at 50% 45%,transparent 55%,rgba(0,0,0,.75))}
+.shot.top{display:none;opacity:1;transition:none}
+.shot.top.on{display:block}
+.edge{position:absolute;top:0;bottom:0;width:3px;left:0;background:#fff;box-shadow:0 0 24px 8px rgba(190,220,255,.7);opacity:0;pointer-events:none}
+</style>
+<div id="top"></div>
+<section id="stage" aria-label="Oscar Garage giriş animasyonu">
+<div class="box" id="box">
+<canvas class="shot act" width="1920" height="1072" data-v="v1" data-l="Ön çapraz" role="img" aria-label="Karanlık stüdyoda koyu gri SUV, ön çapraz açı"></canvas>
+<canvas class="shot" width="1920" height="1072" data-v="v2" data-l="Ön" role="img" aria-label="Koyu gri SUV, önden görünüm, farlar yanık"></canvas>
+<canvas class="shot" width="1920" height="1072" data-v="v3" data-l="Yan" role="img" aria-label="Koyu gri SUV, yandan profil"></canvas>
+<canvas class="shot" width="1920" height="1072" data-v="v4" data-l="Arka çapraz" role="img" aria-label="Koyu gri SUV, arka çapraz açı, stoplar yanık"></canvas>
+<canvas class="shot" width="1920" height="1072" data-v="v5" data-l="Arka" role="img" aria-label="Koyu gri SUV, arkadan görünüm, şerit stop lambası"></canvas>
+<canvas class="shot" width="1920" height="1072" data-v="v6" data-l="Üstten" role="img" aria-label="Koyu gri SUV, yukarıdan görünüm, cam tavan"></canvas>
+<canvas class="shot top" id="prevc" width="1920" height="1072" aria-hidden="true"></canvas><div class="edge" id="edge"></div>
+<div class="sweep"></div>
+<div class="flash" style="left:38.8%;top:48.5%"></div>
+<div class="flash" style="left:17.5%;top:50%;width:8%"></div>
+<div class="walls" id="walls">
+<div class="wash"></div>
+<div class="fix" style="left:50%;top:6.4%"><i class="beam" style="height:9%"></i></div>
+<img class="sign" src="assets/img/logo-oscar.png" alt="Oscar Garage PPF Kaplama logosu, arka duvarda spotla aydınlatılmış">
+
+</div>
+<style>
+/* arka duvar: sabit, sahne hareket etmez; uzak görünsün diye hafif pus ve düşük kontrast */
+.walls{position:absolute;inset:0;pointer-events:none;--crop:0%;opacity:.12;transition:opacity 1.4s .4s}
+#stage.s4 .walls{opacity:1}
+.walls.off .grp{display:none}
+.wash{position:absolute;left:50%;top:15.5%;width:30%;height:15%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(255,226,170,.22),rgba(255,226,170,.06) 60%,transparent)}
+.fix{position:absolute;width:1.4%;aspect-ratio:1/1.2;transform:translateX(-50%);background:#15181d;border-radius:2px 2px 5px 5px}
+.beam{position:absolute;left:50%;top:100%;width:900%;transform:translateX(-50%);clip-path:polygon(44% 0,56% 0,100% 100%,0 100%);background:linear-gradient(rgba(255,226,170,.28),rgba(255,226,170,0));mix-blend-mode:screen}
+.sign{position:absolute;left:50%;top:12.2%;width:13%;transform:translateX(-50%);filter:brightness(.85) contrast(.88) saturate(.9) blur(.3px) drop-shadow(0 0 14px rgba(255,200,90,.28))}
+.grp{position:absolute;top:21%;display:flex;gap:.8%;align-items:flex-start}
+.grp.l{left:calc(var(--crop) + 2%);width:16%}
+.grp.r{right:calc(var(--crop) + 1.8%);width:10.4%;flex-direction:column;gap:5%;align-items:stretch}
+.row2{display:flex;gap:8%}
+/* tabela */
+.colin{width:100%;border-radius:2px;box-shadow:0 6px 14px rgba(0,0,0,.8);filter:brightness(.8) contrast(.92)}
+</style>
+<div class="dark" id="dark"></div>
+<div class="lampglow" id="g0" style="left:14.4%"></div>
+<div class="lampglow" id="g1" style="left:50.3%"></div>
+<div class="lampglow" id="g2" style="left:85.8%"></div>
+</div>
+<div class="vig"></div>
+<div class="cut" id="cut"></div>
+
+<style>
+.brand{position:absolute;left:0;right:0;bottom:calc(max(3vh,14px) + 84px);display:flex;flex-direction:column;align-items:center;gap:8px;padding:0 16px;text-align:center;opacity:0;transform:translateY(16px);transition:opacity 1.2s,transform 1.2s;pointer-events:none}
+#stage.s6 .brand{opacity:1;transform:none}
+#stage.s6 .cta{pointer-events:auto}
+.brand h1{margin:0;font:400 clamp(30px,5.4vw,70px)/1.05 "Russo One",sans-serif;letter-spacing:.5em;text-shadow:0 4px 30px #000;transition:letter-spacing 1.8s cubic-bezier(.2,.8,.2,1)}
+#stage.s6 .brand h1{letter-spacing:.1em}
+.brand p{margin:0;color:#C3CDDB;font-size:clamp(14px,1.5vw,17px);text-shadow:0 2px 12px #000}
+.cta{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:4px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 24px;border-radius:23px;font:700 16px Inter,sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer}
+.btn.main{background:var(--acc);color:#0c0f14}
+.btn.ghost{background:rgba(8,11,16,.6);border-color:#3a4a62;color:var(--ink)}
+#dhint{position:absolute;left:0;right:0;bottom:calc(max(3vh,14px) + 50px);margin:0;text-align:center;color:#8fa0b6;font-size:13px;opacity:0;transition:opacity 1s;pointer-events:none}
+#stage.s6 #dhint{opacity:1}
+#stage.dragging #dhint{opacity:0}
+.angles{position:absolute;left:0;right:0;bottom:max(3vh,14px);display:flex;justify-content:center;gap:6px;padding:0 10px;flex-wrap:wrap;opacity:0;transition:opacity 1.2s;pointer-events:none}
+#stage.s6 .angles{opacity:1;pointer-events:auto}
+.ang{min-height:44px;padding:0 14px;border-radius:22px;border:1px solid #273244;background:rgba(10,14,20,.65);color:#9fb0c6;font:600 13px Inter,sans-serif;cursor:pointer}
+.ang[aria-pressed=true]{background:#eaf4ff;color:#0c0f14;border-color:#eaf4ff}
+.btn:focus-visible,.ui:focus-visible,.ang:focus-visible{outline:3px solid #9ec5ff;outline-offset:3px}
+.ui{position:absolute;top:max(14px,2vh);z-index:4;min-height:44px;min-width:44px;padding:0 16px;border-radius:22px;border:1px solid #273244;background:rgba(10,14,20,.7);color:#C9D4E3;font:600 14px Inter,sans-serif;cursor:pointer;display:flex;align-items:center;gap:8px}
+#snd{left:max(14px,2vw)}#skip{right:max(14px,2vw)}
+#gate{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);margin:0;color:#3d4a5c;font-size:14px;letter-spacing:.04em;animation:pulse 2s ease-in-out infinite;pointer-events:none;transition:opacity .4s;text-align:center}
+#stage.go #gate{opacity:0;animation:none}
+@keyframes pulse{50%{color:#7d8ca3}}
+@media (max-width:600px){#dhint{display:none}.brand{bottom:calc(max(3vh,14px) + 112px)}.brand h1{letter-spacing:.3em}#stage.s6 .brand h1{letter-spacing:.06em}.ang{padding:0 10px}}
+</style>
+<div class="brand">
+<h1>OSCAR GARAGE</h1>
+<p>PPF kaplama · Renk değişimi · Detailing</p>
+<div class="cta">
+<button class="btn main" id="openCat" type="button" aria-controls="cat" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="margin-right:8px"><circle cx="12" cy="12" r="9"/><circle cx="8" cy="10" r="1.5" fill="currentColor"/><circle cx="12" cy="7.5" r="1.5" fill="currentColor"/><circle cx="16" cy="10" r="1.5" fill="currentColor"/></svg>Renk Seç</button>
+<a class="btn ghost" href="#randevu">Randevu Al</a>
+<a class="btn ghost" href="#hizmetler">Siteye Gir</a>
+<button class="btn ghost" id="again" type="button">Tekrar izle</button>
+</div>
+</div>
+<p id="dhint">Arabayı çevirmek için sağa sola sürükle</p>
+<nav class="angles" id="angles" aria-label="Araç açıları"></nav>
+<p id="pick" aria-live="polite"></p>
+<style>
+#pick{position:absolute;left:50%;top:max(16px,2.4vh);transform:translateX(-50%);margin:0;padding:10px 18px;border-radius:22px;background:rgba(10,14,20,.75);border:1px solid #273244;font-size:14px;font-weight:600;color:#E6EDF6;white-space:nowrap;opacity:0;transition:opacity .4s;pointer-events:none;max-width:calc(100vw - 260px);overflow:hidden;text-overflow:ellipsis}
+#pick.on{opacity:1}
+#pick small{color:#8fa0b6;font-weight:500;margin-left:6px}
+.cat{position:absolute;top:0;right:0;bottom:0;width:min(380px,100vw);background:rgba(8,11,16,.94);border-left:1px solid #1f2733;transform:translateX(102%);transition:transform .5s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;z-index:6;cursor:default;backdrop-filter:blur(10px)}
+.cat.open{transform:none}
+.cat header{display:flex;align-items:center;justify-content:space-between;padding:18px 18px 8px}
+.cat h2{margin:0;font:400 22px "Russo One",sans-serif}
+.cat .x{width:44px;height:44px;border-radius:22px;border:1px solid #273244;background:transparent;color:#C9D4E3;font-size:22px;cursor:pointer}
+.cat .sub{margin:0 18px 10px;color:#8fa0b6;font-size:13px}
+.tabs{display:flex;gap:6px;padding:0 18px 12px}
+.tab{flex:1;min-height:44px;border-radius:22px;border:1px solid #273244;background:transparent;color:#9fb0c6;font:600 14px Inter,sans-serif;cursor:pointer}
+.tab[aria-selected=true]{background:#eaf4ff;color:#0c0f14;border-color:#eaf4ff}
+.list{overflow-y:auto;padding:0 18px 18px;flex:1}
+.grp{margin:14px 0 8px;font-size:12px;font-weight:700;color:#8fa0b6}
+.sw{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:6px 8px;margin:0 0 4px;border-radius:12px;border:1px solid transparent;background:transparent;color:#E6EDF6;text-align:left;cursor:pointer;font:500 14px/1.3 Inter,sans-serif}
+.sw:hover{background:#121821}
+.sw[aria-pressed=true]{border-color:#FF7A1A;background:#16110c}
+.chip{flex:none;width:52px;height:38px;border-radius:8px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.sw small{display:block;color:#7f90a6;font-size:12px}
+.orig{margin:0 18px 18px;min-height:46px;border-radius:23px;border:1px solid #3a4a62;background:transparent;color:#E6EDF6;font:600 14px Inter,sans-serif;cursor:pointer}
+.tab:focus-visible,.sw:focus-visible,.x:focus-visible,.orig:focus-visible{outline:3px solid #9ec5ff;outline-offset:2px}
+@media (max-width:600px){.cat{top:auto;left:0;width:100%;height:62vh;border-left:0;border-top:1px solid #1f2733;border-radius:18px 18px 0 0;transform:translateY(102%)}#pick{max-width:calc(100vw - 32px);top:68px;white-space:normal;text-align:center}}
+</style>
+<aside class="cat" id="cat" aria-label="Renk kataloğu" aria-hidden="true">
+<header><h2>Renk kataloğu</h2><button class="x" id="closeCat" type="button" aria-label="Kataloğu kapat">×</button></header>
+<p class="sub">Bir renk seç, araba o renkle kaplansın. Carlas USA kataloğundan.</p>
+<div class="tabs" role="tablist"><button class="tab" role="tab" aria-selected="true" data-t="chrome" type="button">Super Chrome</button><button class="tab" role="tab" aria-selected="false" data-t="carbon" type="button">Carbon Fiber</button><button class="tab" role="tab" aria-selected="false" data-t="custom" id="tabCustom" type="button" hidden>Özel</button></div>
+<div class="list" id="list"></div>
+<button class="orig" id="orig" type="button">Orijinal renge dön</button>
+</aside>
+<p id="gate">Yükleniyor…</p>
+<button class="ui" id="snd" type="button" aria-pressed="true" aria-label="Sesi aç veya kapat"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path id="wav" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/></svg><span id="sndT">Ses açık</span></button>
+<button class="ui" id="skip" type="button">Geç</button>
+</section>
+
+<script>
+{
+const st=document.getElementById('stage'),q=s=>document.getElementById(s),dark=q('dark');
+const shots=[...document.querySelectorAll('.shot[data-v]')],nav=q('angles');
+let ac=null,muted=false,timers=[],started=false,ready=false,tour=null,cur=0,raf=0;
+
+nav.innerHTML=shots.map((s,i)=>'<button class="ang" type="button" aria-pressed="'+(i===0)+'" data-i="'+i+'">'+s.dataset.l+'</button>').join('');
+const btns=[...nav.querySelectorAll('.ang')];
+
+/* ses */
+function audio(){if(!ac){try{ac=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(ac&&ac.state==='suspended')ac.resume().catch(()=>{})}
+function noise(d){const b=ac.createBuffer(1,ac.sampleRate*d,ac.sampleRate),c=b.getChannelData(0);for(let i=0;i<c.length;i++)c[i]=(Math.random()*2-1)*Math.pow(1-i/c.length,3);const s=ac.createBufferSource();s.buffer=b;return s}
+function clunk(big){if(muted||!ac)return;const t=ac.currentTime,n=noise(.09),f=ac.createBiquadFilter(),g=ac.createGain();f.type='bandpass';f.frequency.value=big?1300:2600;f.Q.value=1.2;g.gain.value=big?.9:.4;n.connect(f).connect(g).connect(ac.destination);n.start(t);
+  const o=ac.createOscillator(),og=ac.createGain();o.frequency.setValueAtTime(big?110:170,t);o.frequency.exponentialRampToValueAtTime(42,t+.28);og.gain.setValueAtTime(big?.75:.25,t);og.gain.exponentialRampToValueAtTime(.001,t+.32);o.connect(og).connect(ac.destination);o.start(t);o.stop(t+.34)}
+function powerUp(){if(muted||!ac)return;const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain(),f=ac.createBiquadFilter();o.type='sawtooth';o.frequency.setValueAtTime(55,t);o.frequency.exponentialRampToValueAtTime(260,t+1);f.type='lowpass';f.frequency.value=900;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.2,t+.3);g.gain.exponentialRampToValueAtTime(.0001,t+1.3);o.connect(f).connect(g).connect(ac.destination);o.start(t);o.stop(t+1.35)}
+function whoosh(v=.35){if(muted||!ac)return;const t=ac.currentTime,n=noise(1.2),f=ac.createBiquadFilter(),g=ac.createGain();f.type='bandpass';f.Q.value=.8;f.frequency.setValueAtTime(260,t);f.frequency.exponentialRampToValueAtTime(3200,t+1);g.gain.value=v;n.connect(f).connect(g).connect(ac.destination);n.start(t)}
+
+/* lamba ışığı: maske yarıçapını büyüt, titret */
+const R=[-30,-30,-30],target=[-30,-30,-30];
+function tick(){let moving=false;for(let i=0;i<3;i++){const d=target[i]-R[i];if(Math.abs(d)>.2){R[i]+=d*.09;moving=true}else R[i]=target[i];dark.style.setProperty('--r'+i,R[i]+'%')}raf=moving?requestAnimationFrame(tick):0}
+function setR(i,v,instant){target[i]=v;if(instant)R[i]=v;if(!raf)raf=requestAnimationFrame(tick)}
+const at=(ms,fn)=>timers.push(setTimeout(fn,ms));
+function lamp(i){
+  const g=q('g'+i);clunk(true);
+  [[0,1],[70,.1],[150,1],[250,.35],[340,1]].forEach(([t,v])=>at(t,()=>{g.style.opacity=v;setR(i,v>.5?(i===1?34:26):-30,true);if(v>.5)setR(i,i===1?48:40)}));
+}
+function show(i,fromUser,quiet){
+  if(i===cur)return;cur=(i+shots.length)%shots.length;
+  shots.forEach((s,k)=>{s.classList.toggle('act',k===cur);s.classList.remove('pan')});
+  void shots[cur].offsetWidth;shots[cur].classList.add('pan');
+  btns.forEach((b,k)=>b.setAttribute('aria-pressed',String(k===cur)));st.classList.toggle('alt',cur!==0);
+  if(!quiet){const c=q('cut');c.classList.remove('on');void c.offsetWidth;c.classList.add('on');whoosh(.18)}
+  if(fromUser){clearInterval(tour);tour=setInterval(()=>show(cur+1),4200)}
+}
+function startTour(){clearInterval(tour);if(typeof cat!=='undefined'&&cat.classList.contains('open'))return;tour=setInterval(()=>show(cur+1),4200)}
+
+function play(){
+  started=true;st.classList.add('go');
+  at(700,()=>lamp(0));at(1700,()=>lamp(2));at(2700,()=>lamp(1));
+  at(3800,()=>{st.classList.add('s4');clunk(false)});
+  at(4700,()=>{st.classList.add('s5');powerUp()});
+  at(5900,()=>{st.classList.add('s6');whoosh();shots[0].classList.add('pan')});
+  at(8500,startTour);
+}
+function finish(){
+  timers.forEach(clearTimeout);timers=[];started=true;
+  st.classList.add('go','s4','s5','s6');[0,1,2].forEach(i=>{q('g'+i).style.opacity=1;setR(i,i===1?48:40,true)});
+  q('skip').hidden=true;startTour();
+}
+function reset(){
+  timers.forEach(clearTimeout);timers=[];clearInterval(tour);
+  st.className='go';[0,1,2].forEach(i=>{q('g'+i).style.opacity=0;setR(i,-30,true)});
+  cur=-1;show(0);q('cut').classList.remove('on');q('skip').hidden=false;void st.offsetWidth;play();
+}
+function begin(){if(started||!ready)return;audio();play()}
+
+st.addEventListener('click',e=>{if(e.target.closest('button,a'))return;begin()});
+document.addEventListener('keydown',e=>{
+  if(!started&&scrollY<50&&(e.key==='Enter'||e.key===' ')&&!e.target.closest('input,textarea,select,button,a')){e.preventDefault();begin();return}
+  if(st.classList.contains('s6')&&st.getBoundingClientRect().bottom>innerHeight*.5&&!e.target.closest('input,textarea,select')&&(e.key==='ArrowRight'||e.key==='ArrowLeft'))show(cur+(e.key==='ArrowRight'?1:-1),true);
+});
+nav.addEventListener('click',e=>{const b=e.target.closest('.ang');if(b)show(+b.dataset.i,true)});
+q('skip').addEventListener('click',e=>{e.stopPropagation();finish()});
+q('again').addEventListener('click',()=>{audio();reset()});
+q('snd').addEventListener('click',e=>{e.stopPropagation();muted=!muted;audio();q('snd').setAttribute('aria-pressed',String(!muted));q('sndT').textContent=muted?'Ses kapalı':'Ses açık';q('wav').style.display=muted?'none':''});
+
+/* sürükleyerek açı değiştir */
+/* fareyle / parmakla sürükleyerek arabayı çevir: önden → çapraz → yan → arka çapraz → arka */
+const RING=[1,0,2,3,4],STEP=150;let drag=null,idle=null;
+function ringPos(){const r=RING.indexOf(cur);return r<0?1:r}
+function blend(pos){const n=RING.length,i0=Math.floor(pos),f=pos-i0,a=RING[((i0%n)+n)%n],b=RING[(((i0+1)%n)+n)%n];
+  const oa=b>a?1:1-f,ob=b>a?f:1;shots.forEach((s,k)=>{s.style.transition='none';s.style.opacity=k===a?oa:k===b?ob:0})}
+function endDrag(){if(!drag)return;const n=RING.length,p=Math.round(drag.pos),target=RING[((p%n)+n)%n];
+  shots.forEach(s=>{s.style.transition='';s.style.opacity=''});
+  if(drag.moved){cur=-1;show(target,false,true)}
+  drag=null;st.classList.remove('dragging');clearTimeout(idle);idle=setTimeout(startTour,7000)}
+st.addEventListener('pointerdown',e=>{if(!st.classList.contains('s6')||e.target.closest('button,a,.cat')||e.button>0)return;
+  drag={x:e.clientX,start:ringPos(),pos:ringPos(),moved:false};clearInterval(tour);clearTimeout(idle);try{st.setPointerCapture(e.pointerId)}catch(_){}});
+st.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x;if(!drag.moved&&Math.abs(dx)<6)return;
+  drag.moved=true;st.classList.add('dragging');drag.pos=drag.start-dx/STEP;blend(drag.pos)});
+st.addEventListener('pointerup',endDrag);st.addEventListener('pointercancel',endDrag);
+
+/* ---------- duvar: kırpılan kenara göre yerleşim ---------- */
+const walls=q('walls');
+function wallLayout(){const port=innerHeight>innerWidth,bw=port?innerWidth:Math.max(innerWidth,innerHeight*1.791),crop=port?0:(bw-innerWidth)/2/bw*100;
+  walls.style.setProperty('--crop',crop.toFixed(2)+'%');walls.classList.toggle('off',crop>8||innerWidth<700)}
+addEventListener('resize',wallLayout);wallLayout();
+
+
+/* ---------- renk kataloğu ---------- */
+const CAT={chrome:[
+ ['Satin Chrome',[['Begonia Red','TPULDM01','#9E1426'],['Marigold Gold','TPULDM03W','#B0860F'],['Nickel Alloy','TPULDM03L','#4C4A49'],['Emerald Green','TPULDM04','#0E9E8C'],['Nile Blue','TPULDM05','#2E3FD6'],['Sunset Orange','TPULDM12','#F0620F'],['Black','TPULDM06','#36322F'],['Light Black','TPULDM06L','#6A6664']]],
+ ['Super Chrome',[['Bright Silver','TPUMLD08L','#B4B6BA'],['Grey Silver','TPUMLD08S','#8E9094'],['Metallic Silver','TPUMLD08','#A1A3A7'],['Begonia Red','TPULD01','#B4101E'],['Marigold Gold','TPULD03W','#BC8A0E'],['Nickel Alloy','TPULD03L','#2F2531'],['Emerald Green','TPULD04','#0B6E68'],['Nile Blue','TPULD05','#3322DA'],['Black','TPULD06','#08090B'],['Light Black','TPULD06L','#17181C'],['Bright Silver','TPULD08L','#A6A8AC'],['Grey Silver','TPULD08S','#7C7E82'],['Metallic Silver','TPULD08','#909296'],['Sunset Orange','TPULD12','#B8420B']]]
+],carbon:[
+ ['Carbon Fiber Series',[['Carbon Fiber Frost Red','TPUTC01R','#5A0B12','f','#C2182C'],['Carbon Fiber Frost Silver','TPUTC08B','#232325','f','#C4C4C6'],['Straw Carbon Red','TPUTC01','#3E0A0F','f','#8C1622'],['Straw Carbon Silver','TPUTC08','#1C1C1E','f','#8E8E92'],['Metallic Carbon Fiber','TPUTC03','#3A3A3D','t'],['Metallic Light Gray Carbon Fiber','TPUTC03L','#6C6C70','t'],['5D Black Carbon Fiber','TPUTC06','#161618','t'],['5D Light Black Carbon Fiber','TPUTC06L','#2B2B2E','t'],['5D Carbon Fiber Black Rough Pattern','TPUTC06C','#1A1A1C','T'],['Water Cube Black','TPULF06','#171216','f','#3C2B37'],['Forged Carbon Black','TPUXK06D','#121214','f','#4C4C50'],['Camouflage Black','TPUCF06','#0E0E10','F','#5A5A5E'],['Auspicious Clouds Black','TPUXY06','#101012','F','#6C6C72'],['Matte 5D Carbon Fiber Black','TPUMTC06','#1C1C1E','tm'],['Matte Forged Carbon Black','TPUMXK06D','#1A1A1C','fm','#3E3E42'],['5D Carbon Fiber Black','N-TC06','#121214','t'],['Cloud Peak Stone','TPUAR09','#85878B','F','#BABCC0'],['Barbarian Flower Stone','TPUAR07','#9A9A9C','F','#CACACC']]]
+]};
+const LREF={v1:.253,v2:.211,v3:.247,v4:.261,v5:.217,v6:.247};
+const hex=h=>[1,3,5].map(k=>parseInt(h.slice(k,k+2),16)/255);
+const D=[];let sel=null,seq=0;
+
+function chipBg(c){const [col,,,p,fl]=[c[2],0,0,c[3],c[4]];
+  if(!p)return 'linear-gradient(135deg,rgba(255,255,255,.45),transparent 40%),'+col;
+  if(p[0].toLowerCase()==='t')return 'repeating-linear-gradient(45deg,'+col+' 0 4px,#000 4px 5px,'+col+' 5px 9px),'+col;
+  return 'radial-gradient(circle at 30% 30%,'+fl+' 0 18%,transparent 19%),radial-gradient(circle at 70% 60%,'+fl+' 0 14%,transparent 15%),radial-gradient(circle at 45% 85%,'+fl+' 0 10%,transparent 11%),'+col}
+function renderList(t){
+  const esc=x=>String(x).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+  if(t==='custom'){q('list').innerHTML=CUSTOM.length?'<p class="grp">Özel renkler</p>'+CUSTOM.map(c=>{const id='c|'+c.id,on=sel&&sel.id===id,f=FIN[c.finish]||FIN.gloss;
+      return '<button class="sw" type="button" data-id="'+esc(id)+'" aria-pressed="'+on+'"><span class="chip" style="background:linear-gradient(135deg,rgba(255,255,255,.4),transparent 45%),'+esc(c.hex)+'"></span><span>'+esc(c.name)+'<small>'+esc((c.code?c.code+' · ':'')+f.l)+'</small></span></button>'}).join(''):'<p class="grp">Henüz özel renk eklenmedi.</p>';return}
+  const _esc=x=>String(x).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+  q('list').innerHTML=CAT[t].map(([g,items],gi)=>'<p class="grp">'+esc(g)+'</p>'+items.map((c,ii)=>{const id=t+'|'+gi+'|'+ii,on=sel&&sel.id===id;
+    return '<button class="sw" type="button" data-id="'+id+'" aria-pressed="'+on+'"><span class="chip" style="background:'+chipBg(c)+'"></span><span>'+esc(g==='Carbon Fiber Series'?c[0]:g+' '+c[0])+'<small>'+esc(c[1])+'</small></span></button>'}).join('')).join('');
+}
+const FIN={gloss:{spec:.8,pw:1.8,refl:.16,chrome:false,l:'Parlak'},satin:{spec:.55,pw:2.4,refl:.09,chrome:false,l:'Saten'},matte:{spec:.12,pw:4,refl:.03,chrome:false,l:'Mat'},chrome:{spec:1,pw:1.3,refl:.22,chrome:true,l:'Krom'}};
+let CUSTOM=[];
+function swatchOf(id){
+  if(id.startsWith('c|')){const c=CUSTOM.find(x=>x.id===id.slice(2));if(!c)return null;const f=FIN[c.finish]||FIN.gloss;
+    return {id,name:c.name,code:c.code||'',col:hex(c.hex),fl:null,pat:'',spec:f.spec,pw:f.pw,refl:f.refl,chrome:f.chrome}}
+  const [t,gi,ii]=id.split('|'),[g,items]=CAT[t][+gi],c=items[+ii];
+  const p=c[3]||'',matte=p.includes('m');
+  return {id,name:(t==='carbon'?c[0]:g+' '+c[0]),code:c[1],col:hex(c[2]),fl:c[4]?hex(c[4]):null,pat:p.replace('m',''),
+    spec:t==='chrome'?(g==='Super Chrome'?1:.7):(matte?.12:.55),pw:t==='chrome'?(g==='Super Chrome'?1.3:2):(matte?4:2.2),chrome:g==='Super Chrome',refl:t==='chrome'?(g==='Super Chrome'?.22:.1):(matte?.03:.08)}}
+
+function hash(a,b){let h=(a*374761393+b*668265263)|0;h=(h^(h>>>13))*1274126177|0;return ((h^(h>>>16))>>>0)/4294967295}
+function paint(i,sw){
+  const d=D[i];if(!d)return;const ctx=shots[i].getContext('2d');
+  if(!sw){ctx.putImageData(d.img,0,0);return}
+  const W=1920,H=1072,b=d.img.data,m=d.mask,out=ctx.createImageData(W,H),o=out.data,lr=d.lr,[cr,cg,cb]=sw.col,fl=sw.fl,pat=sw.pat,spec=sw.spec,pw=sw.pw;
+  for(let y=0,p=0;y<H;y++)for(let x=0;x<W;x++,p+=4){
+    const a=m[p>>2]/255;
+    if(a<.004){o[p]=b[p];o[p+1]=b[p+1];o[p+2]=b[p+2];o[p+3]=255;continue}
+    const lum=(.299*b[p]+.587*b[p+1]+.114*b[p+2])/255,ls=d.ls[p>>2]/255;let k=ls/lr;if(sw.chrome)k=Math.pow(k,1.3);k=k<.28?.28:k>1.4?1.4:k;const det=(lum-ls)*(ls*6>1?1:ls*6);
+    let r=cr,g=cg,bl=cb;
+    if(pat==='t'||pat==='T'){const s=pat==='T'?10:6,u=((x+y)/s)|0,v=((x-y+8192)/s)|0,w=((u+v)&1)?1:.5;r*=w;g*=w;bl*=w}
+    else if(pat==='f'||pat==='F'){const s=pat==='F'?26:14,rx=x*.87+y*.5,ry=y*.87-x*.5,h1=hash((rx/s)|0,(ry/s)|0),h2=hash((rx/(s*.45))|0,(ry/(s*.45))|0)*.5,t=(h1*.7+h2)>.62?1:0;
+      if(t){r=fl[0];g=fl[1];bl=fl[2]}}
+    let hl=Math.max(0,(lum-lr)/(1-lr));hl=Math.pow(hl,pw)*spec;
+    let R=r*k+det,G=g*k+det,B=bl*k+det;R+=(1-R)*hl;G+=(1-G)*hl;B+=(1-B)*hl;
+    const ob=b[p]/255,og=b[p+1]/255,obb=b[p+2]/255,rf=sw.refl*(.4+hl);R=R*(1-rf)+ob*rf;G=G*(1-rf)+og*rf;B=B*(1-rf)+obb*rf;
+    R=R<0?0:R>1?1:R;G=G<0?0:G>1?1:G;B=B<0?0:B>1?1:B;
+    o[p]=b[p]*(1-a)+R*255*a;o[p+1]=b[p+1]*(1-a)+G*255*a;o[p+2]=b[p+2]*(1-a)+B*255*a;o[p+3]=255;
+  }
+  ctx.putImageData(out,0,0);
+}
+function applyColor(sw){
+  sel=sw;const my=++seq,c=cur<0?0:cur;
+  /* eski hâli üstte tut, yeni rengi soldan sağa kaplama gibi aç */
+  const pc=q('prevc'),edge=q('edge');pc.getContext('2d').drawImage(shots[c],0,0);
+  pc.style.transform=getComputedStyle(shots[c]).transform;pc.style.clipPath='inset(0 0 0 0)';pc.classList.add('on');
+  paint(c,sw);
+  const t0=performance.now(),dur=1300;edge.style.opacity=1;
+  (function step(now){const p=Math.min(1,(now-t0)/dur),e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;
+    pc.style.clipPath='inset(0 0 0 '+(e*100)+'%)';edge.style.left=(e*100)+'%';
+    if(p<1)requestAnimationFrame(step);else{pc.classList.remove('on');edge.style.opacity=0}})(t0);
+  if(!muted&&ac){whoosh(.3)}
+  /* diğer açıları arkada boya */
+  let k=0;const others=shots.map((_,i)=>i).filter(i=>i!==c);
+  (function next(){if(my!==seq||k>=others.length)return;paint(others[k++],sw);setTimeout(next,30)})();
+  q('pick').innerHTML=sw?'':'';q('pick').textContent=sw?sw.name:'';if(sw){const sm=document.createElement('small');sm.textContent=sw.code;q('pick').appendChild(sm)}
+  q('pick').classList.toggle('on',!!sw);
+  q('list').querySelectorAll('.sw').forEach(b=>b.setAttribute('aria-pressed',String(!!sw&&b.dataset.id===sw.id)));
+}
+let tabNow='chrome';renderList(tabNow);
+const cat=q('cat');
+function openCat(o){cat.classList.toggle('open',o);cat.setAttribute('aria-hidden',String(!o));q('openCat').setAttribute('aria-expanded',String(o));if(o){clearInterval(tour)}else startTour()}
+q('openCat').addEventListener('click',e=>{e.stopPropagation();audio();openCat(!cat.classList.contains('open'))});
+q('closeCat').addEventListener('click',e=>{e.stopPropagation();openCat(false)});
+cat.addEventListener('click',e=>{e.stopPropagation();const t=e.target.closest('.tab');if(t){tabNow=t.dataset.t;cat.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected',String(x===t)));renderList(tabNow);return}
+  const b=e.target.closest('.sw');if(b&&D.length===shots.length){const sw=swatchOf(b.dataset.id);if(sw)applyColor(sw)}});
+cat.addEventListener('pointerdown',e=>e.stopPropagation());
+cat.addEventListener('pointerup',e=>e.stopPropagation());
+q('orig').addEventListener('click',e=>{e.stopPropagation();applyColor(null)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&cat.classList.contains('open'))openCat(false)});
+
+/* görselleri ve boya maskelerini yükle */
+let n=0;const total=shots.length*2;
+const loadImg=src=>new Promise(r=>{const im=new Image();im.onload=()=>{n++;prog();r(im)};im.onerror=()=>{n++;prog();r(null)};im.src=src});
+function prog(){q('gate').textContent=n<total?'Yükleniyor… %'+Math.round(n/total*100):'Işıkları açmak için dokun'}
+Promise.all(shots.map((c,i)=>Promise.all([loadImg('assets/intro/'+c.dataset.v+'.jpg'),loadImg('assets/intro/'+c.dataset.v+'m.png')]).then(([im,mk])=>{
+  const ctx=c.getContext('2d',{willReadFrequently:true});if(!im)return;ctx.drawImage(im,0,0,1920,1072);
+  try{const img=ctx.getImageData(0,0,1920,1072);let mask=null;
+    if(mk){const t=document.createElement('canvas');t.width=1920;t.height=1072;const tc=t.getContext('2d',{willReadFrequently:true});tc.drawImage(mk,0,0,1920,1072);const md=tc.getImageData(0,0,1920,1072).data;mask=new Uint8Array(1920*1072);for(let p=0;p<mask.length;p++)mask[p]=md[p*4]}
+    let ls=null;{const t=document.createElement('canvas');t.width=1920;t.height=1072;const tc=t.getContext('2d',{willReadFrequently:true});tc.filter='blur(4px)';tc.drawImage(im,0,0,1920,1072);const bd=tc.getImageData(0,0,1920,1072).data;ls=new Uint8Array(1920*1072);for(let p=0;p<ls.length;p++)ls[p]=(.299*bd[p*4]+.587*bd[p*4+1]+.114*bd[p*4+2])|0}
+    if(mask)D[i]={img,mask,ls,lr:LREF[c.dataset.v]}}catch(e){}
+}))).then(()=>{ready=true;prog();
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)finish();else at(3500,()=>{if(!started)begin()})});
+
+/* ---------- özel renkler: yönetim panelinden (site içeriği) ---------- */
+function setCustom(list){CUSTOM=(Array.isArray(list)?list:[]).filter(c=>c&&/^#[0-9A-Fa-f]{6}$/.test(c.hex)).map((c,k)=>({id:String(c.id||('c'+k)),name:String(c.name||'Renk').slice(0,60),code:String(c.code||'').slice(0,30),finish:FIN[c.finish]?c.finish:'gloss',hex:c.hex}));
+  q('tabCustom').hidden=!CUSTOM.length;if(tabNow==='custom')renderList('custom')}
+if(window.OG_CONTENT)setCustom(window.OG_CONTENT.colors);
+addEventListener('og:content',e=>setCustom(e.detail&&e.detail.colors));
+}
+</script>
+<header class="nav" id="nav">
+<div class="wrap">
+<a class="logo" href="#top" aria-label="Oscar Garage ana sayfa"><img src="assets/img/logo-oscar.png" alt="Oscar Garage PPF Kaplama" width="129" height="34"></a>
+<button class="menu" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menüyü aç"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+<nav id="menu" aria-label="Ana menü">
+<a href="#hizmetler">Hizmetler</a><a href="ppf-kaplama.html">PPF Kaplama</a><a href="#urunler">COLIN Filmler</a><a href="#oscar">Oscar</a><a href="#yorumlar">Yorumlar</a><a href="#iletisim">İletişim</a>
+</nav>
+<a class="btn wa wa-top" data-wa="Merhaba, bilgi almak istiyorum." href="#iletisim" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg><span>WhatsApp</span></a>
+</div>
+</header>
+<div class="ann" id="ann" hidden></div>
+<main>
+<section class="band" id="hakkimizda" aria-labelledby="leadT">
+<div class="wrap lead">
+<div class="txt">
+<p class="kicker" data-c="site.tagline">PPF Kaplama Merkezi</p>
+<h1 id="leadT" data-c="hero.title">Boyanız için görünmez kalkan</h1>
+<p data-c="hero.text"></p>
+<div class="acts"><a class="btn gold" href="#randevu">Randevu oluştur</a><a class="btn wa" data-wa="Merhaba, PPF kaplama için fiyat almak istiyorum." href="#iletisim" target="_blank" rel="noopener">WhatsApp'tan yaz</a></div>
+</div>
+<div class="facts" id="facts"></div>
+</div>
+</section>
+<section class="band alt" aria-labelledby="whyT"><div class="wrap"><div class="head"><p class="kicker">Neden Oscar Garage</p><h2 id="whyT">İşini bilen atölye, güvendiğiniz film</h2></div><div class="why" id="why"></div></div></section>
+<section class="band" id="hizmetler" aria-labelledby="svcT"><div class="wrap"><div class="head"><p class="kicker">Hizmetler</p><h2 id="svcT">Aracınız için ne yapıyoruz?</h2><p>Her hizmetin detayına tıklayın, fiyat için WhatsApp'tan aracınızın marka ve modelini yazmanız yeterli.</p></div><div class="svc" id="svc"></div></div></section>
+<section class="band alt" id="ppf" aria-labelledby="ppfT"><div class="wrap ppf-split">
+<div class="txt"><p class="kicker">PPF rehberi</p><h2 id="ppfT" data-c="ppf.title">PPF kaplama nedir?</h2><p data-c="ppf.intro"></p><h3>Neye karşı korur?</h3><ul class="ticks" id="protects"></ul><div class="acts"><a class="btn gold" href="ppf-kaplama.html">PPF rehberinin tamamı</a></div></div>
+<div><h3 style="margin-bottom:14px">Filmin katmanları</h3><div class="layers" id="layers"></div></div>
+</div></section>
+<section class="band" id="urunler" aria-labelledby="prT"><div class="wrap"><div class="head"><p class="kicker">Kullandığımız filmler</p><h2 id="prT">COLIN PPF serileri</h2><p>Aracınıza uygulanacak filmin ana malzemesi, yapışkanı ve kalınlığı burada. Hangi serinin size uygun olduğunu birlikte seçeriz.</p></div><div class="prods" id="prods"></div>
+<div class="warr"><div><p class="kicker">Garanti</p><h2 data-c="warranty.title"></h2><p data-c="warranty.text"></p></div><img id="warrImg" alt="COLIN seri numaralı garanti kartı" loading="lazy"></div></div></section>
+<section class="band alt" id="oscar" aria-labelledby="osT"><div class="wrap masc">
+<div class="masc-txt"><p class="kicker">Maskotumuz</p><h2 id="osT" data-c="mascot.title">Tanışın: Oscar</h2><p class="masc-p" data-c="mascot.text"></p>
+<div class="acts"><button class="btn gold" type="button" id="mascBtn">Oscar’dan ipucu al</button><a class="btn line" data-wa="Merhaba, Oscar beni gönderdi! Aracım için bilgi almak istiyorum.">Oscar’a yaz</a></div></div>
+<div class="masc-stage"><p class="masc-bub" id="mascTip" role="status" aria-live="polite"></p><button class="masc-hit" type="button" id="mascHit" aria-label="Oscar’a dokun, yeni ipucu versin"></button>
+<svg class="masc-svg" viewBox="300 150 930 510" role="img" aria-labelledby="mascSvgT"><title id="mascSvgT">Mat mavi, iri gözlü bukalemun Oscar, ters şapkası ve rakeliyle bir arabaya renk değiştiren PPF film çekiyor</title>
+<defs>
+<radialGradient id="m-spot" cx="62%" cy="80%" r="60%"><stop offset="0%" stop-color="#2A3442"/><stop offset="100%" stop-color="#0c1016" stop-opacity="0"/></radialGradient>
+<linearGradient id="m-filmc" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#E3B341"/><stop offset="50%" stop-color="#3AA8E0"/><stop offset="100%" stop-color="#7B5CE0"/></linearGradient>
+<radialGradient id="m-skin" cx="35%" cy="28%" r="80%"><stop offset="0%" stop-color="#A8C4EA"/><stop offset="45%" stop-color="#6E9AD6"/><stop offset="100%" stop-color="#3C66A8"/></radialGradient>
+<radialGradient id="m-cone" cx="40%" cy="35%" r="70%"><stop offset="0%" stop-color="#C4D8F3"/><stop offset="60%" stop-color="#7BA5DE"/><stop offset="100%" stop-color="#3F6AAE"/></radialGradient>
+<radialGradient id="m-belly" cx="45%" cy="30%" r="80%"><stop offset="0%" stop-color="#F1F5FB"/><stop offset="100%" stop-color="#C7D6EE"/></radialGradient>
+<clipPath id="m-body"><path d="M560 560 L566 520 Q572 496 610 488 L700 478 Q760 420 860 410 L960 408 Q1040 412 1090 470 L1160 482 Q1196 490 1200 520 L1202 560 Q1200 572 1186 572 L1120 572 A58 58 0 0 0 1004 572 L760 572 A58 58 0 0 0 644 572 L576 572 Q562 572 560 560 Z"/></clipPath>
+</defs>
+<rect x="300" y="150" width="930" height="510" fill="url(#m-spot)"/>
+<ellipse cx="885" cy="630" rx="335" ry="22" fill="#1C232D"/>
+<ellipse cx="885" cy="626" rx="290" ry="10" fill="#000" opacity=".5"/>
+<path d="M560 560 L566 520 Q572 496 610 488 L700 478 Q760 420 860 410 L960 408 Q1040 412 1090 470 L1160 482 Q1196 490 1200 520 L1202 560 Q1200 572 1186 572 L1120 572 A58 58 0 0 0 1004 572 L760 572 A58 58 0 0 0 644 572 L576 572 Q562 572 560 560 Z" fill="#3B414C"/>
+<g clip-path="url(#m-body)"><g class="m-film">
+<rect class="m-hue" x="510" y="400" width="700" height="180" fill="url(#m-filmc)"/>
+<path d="M560 400 L640 400 L560 580 L480 580 Z" fill="#fff" opacity=".35"/><path d="M820 400 L860 400 L780 580 L740 580 Z" fill="#fff" opacity=".25"/>
+<rect x="1204" y="400" width="6" height="180" fill="#fff" opacity=".95"/></g></g>
+<path d="M724 478 Q772 432 856 424 L930 422 L930 478 Z" fill="#10151C"/><path d="M946 422 Q1024 426 1066 476 L946 478 Z" fill="#10151C"/>
+<path d="M760 470 L800 438" stroke="#fff" stroke-width="4" opacity=".25" stroke-linecap="round"/>
+<line x1="938" y1="482" x2="938" y2="560" stroke="#0C0F14" stroke-width="3" opacity=".6"/><rect x="954" y="496" width="26" height="6" rx="3" fill="#0C0F14" opacity=".6"/>
+<path d="M566 512 Q580 500 604 498 L600 514 Z" fill="#FFE9A8"/><path d="M1186 496 L1200 500 L1200 516 L1188 514 Z" fill="#FF3B4E"/>
+<circle cx="702" cy="572" r="50" fill="#0E0F12"/><circle cx="702" cy="572" r="31" fill="#9AA3AE"/><circle cx="702" cy="572" r="10" fill="#3B414C"/>
+<circle cx="1062" cy="572" r="50" fill="#0E0F12"/><circle cx="1062" cy="572" r="31" fill="#9AA3AE"/><circle cx="1062" cy="572" r="10" fill="#3B414C"/>
+<g stroke="#5F6875" stroke-width="5"><line x1="702" y1="544" x2="702" y2="600"/><line x1="674" y1="572" x2="730" y2="572"/><line x1="1062" y1="544" x2="1062" y2="600"/><line x1="1034" y1="572" x2="1090" y2="572"/></g>
+<path class="m-tw" d="M900 432 L905 445 L918 450 L905 455 L900 468 L895 455 L882 450 L895 445 Z" fill="#fff"/>
+<path class="m-tw" style="animation-delay:.6s" d="M1110 486 L1114 496 L1124 500 L1114 504 L1110 514 L1106 504 L1096 500 L1106 496 Z" fill="#fff"/>
+<path class="m-tw" style="animation-delay:1.2s" d="M790 520 L794 530 L804 534 L794 538 L790 548 L786 538 L776 534 L786 530 Z" fill="#F6D77E"/>
+<g transform="translate(296 236) scale(1.15)"><g class="m-jump" id="mascOscar"><g class="m-bob">
+<g class="m-tail"><path class="m-hue2" d="M190 300 C262 312 282 250 250 228 C226 212 204 236 218 254 C228 266 244 258 240 248" fill="none" stroke="url(#m-skin)" stroke-width="18" stroke-linecap="round"/></g>
+<ellipse class="m-hue2" cx="112" cy="350" rx="24" ry="11" fill="url(#m-skin)"/><ellipse class="m-hue2" cx="168" cy="350" rx="24" ry="11" fill="url(#m-skin)"/>
+<path class="m-hue2" d="M90 350 C76 300 90 250 140 244 C190 250 204 300 190 350 Z" fill="url(#m-skin)"/>
+<path d="M112 348 C106 306 118 270 140 268 C162 270 174 306 168 348 Z" fill="url(#m-belly)"/>
+<g class="m-wave"><path class="m-hue2" d="M98 284 Q70 272 60 240" fill="none" stroke="url(#m-skin)" stroke-width="18" stroke-linecap="round"/><circle cx="52" cy="232" r="9" fill="#fff"/><circle cx="64" cy="226" r="9" fill="#fff"/></g>
+<g class="m-scrub"><path class="m-hue2" d="M182 284 Q218 278 234 252" fill="none" stroke="url(#m-skin)" stroke-width="18" stroke-linecap="round"/><rect x="232" y="212" width="12" height="44" rx="4" fill="#FF7A1A"/><rect x="244" y="196" width="14" height="74" rx="5" fill="#F4F6F8" stroke="#0C0F14" stroke-width="3"/><circle cx="234" cy="252" r="9" fill="#fff"/><circle cx="242" cy="244" r="9" fill="#fff"/></g>
+<path class="m-hue2" d="M48 160 C40 90 90 50 145 50 C205 50 246 92 238 156 C232 214 196 240 140 240 C86 240 54 214 48 160 Z" fill="url(#m-skin)"/>
+<path d="M66 196 C98 236 186 236 222 192 C206 226 178 240 140 240 C104 240 78 226 66 196 Z" fill="url(#m-belly)" opacity=".9"/>
+<path d="M72 96 C82 50 132 34 172 40 C208 46 230 68 234 98 Z" fill="#FF7A1A"/><path d="M74 96 Q42 88 30 104 Q52 112 80 106 Z" fill="#E25F00"/>
+<circle cx="154" cy="70" r="13" fill="#0C0F14"/><text x="154" y="75" text-anchor="middle" font-family="Russo One, Arial Black, sans-serif" font-size="14" fill="#FF7A1A">O</text>
+<ellipse cx="112" cy="118" rx="26" ry="9" fill="#fff" opacity=".12" transform="rotate(-15 112 118)"/>
+<ellipse cx="84" cy="190" rx="44" ry="12" fill="#1D2E4F" opacity=".25"/><ellipse cx="202" cy="186" rx="44" ry="12" fill="#1D2E4F" opacity=".25"/>
+<circle class="m-hue2" cx="84" cy="144" r="52" fill="url(#m-cone)"/><circle cx="78" cy="144" r="40" fill="none" stroke="#2E548F" stroke-width="2.5" opacity=".45"/><circle cx="72" cy="145" r="30" fill="none" stroke="#2E548F" stroke-width="2.5" opacity=".45"/>
+<circle class="m-hue2" cx="202" cy="140" r="52" fill="url(#m-cone)"/><circle cx="208" cy="140" r="40" fill="none" stroke="#2E548F" stroke-width="2.5" opacity=".45"/><circle cx="214" cy="141" r="30" fill="none" stroke="#2E548F" stroke-width="2.5" opacity=".45"/>
+<g class="m-blink"><circle cx="70" cy="148" r="26" fill="#E6EEFA"/><circle cx="216" cy="144" r="26" fill="#E6EEFA"/><g class="m-look"><circle cx="68" cy="149" r="22" fill="#0F1114"/><circle cx="218" cy="145" r="22" fill="#0F1114"/><circle cx="76" cy="140" r="8" fill="#fff"/><circle cx="226" cy="136" r="8" fill="#fff"/><circle cx="61" cy="158" r="3.5" fill="#fff"/><circle cx="211" cy="154" r="3.5" fill="#fff"/></g></g>
+<ellipse cx="84" cy="208" rx="15" ry="8" fill="#FF9FB0" opacity=".75"/><ellipse cx="204" cy="204" rx="15" ry="8" fill="#FF9FB0" opacity=".75"/>
+<path d="M112 200 Q144 234 178 198 Q144 212 112 200 Z" fill="#1D2E4F"/><ellipse cx="146" cy="215" rx="10" ry="6" fill="#FF6F86"/>
+</g></g></g></svg></div>
+</div></section>
+<section class="band" id="yorumlar" aria-labelledby="rvT"><div class="wrap">
+<div class="rv-top"><div class="head" style="margin:0"><p class="kicker">Yorumlar</p><h2 id="rvT">Müşterilerimiz ne diyor?</h2></div><div class="gbox" id="gbox"></div></div>
+<div class="rvs" id="rvs"></div>
+<div class="forms">
+<form class="fbox" id="rvForm" novalidate>
+<h3>Siz de yorum yazın</h3>
+<div class="row2"><label class="f">Adınız<input name="name" required maxlength="40" autocomplete="name"></label><label class="f">Aracınız (isteğe bağlı)<input name="car" maxlength="40" placeholder="ör. Togg T10X"></label></div>
+<fieldset class="rate" id="rate"><legend>Puanınız</legend></fieldset>
+<label class="f">Yorumunuz<textarea name="text" required maxlength="800"></textarea></label>
+<input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+<label class="chk"><input type="checkbox" name="ok" required><span>Adımın ve yorumumun sitede yayınlanmasına izin veriyorum. Yorumlar onaylandıktan sonra görünür.</span></label>
+<button class="btn gold" type="submit">Yorumu gönder</button>
+<p class="msg" id="rvMsg" role="status" aria-live="polite"></p>
+</form>
+<form class="fbox" id="randevu" novalidate>
+<h3>Randevu oluştur</h3>
+<p style="color:var(--mute);font-size:15px">Bilgileri doldurun, randevu talebiniz WhatsApp üzerinden bize iletilsin.</p>
+<div class="row2"><label class="f">Adınız<input name="name" required maxlength="40" autocomplete="name"></label><label class="f">Telefonunuz<input name="phone" type="tel" required maxlength="20" autocomplete="tel" inputmode="tel"></label></div>
+<div class="row2"><label class="f">Aracınız<input name="car" required maxlength="40" placeholder="Marka ve model"></label><label class="f">Hizmet<select name="svc" id="rdSvc"></select></label></div>
+<div class="row2"><label class="f">Tercih ettiğiniz gün<input name="date" type="date"></label><label class="f">Saat<select name="time"><option>Sabah</option><option>Öğle</option><option>Öğleden sonra</option></select></label></div>
+<label class="f">Not (isteğe bağlı)<textarea name="note" maxlength="400" style="min-height:80px"></textarea></label>
+<button class="btn wa" type="submit">WhatsApp ile gönder</button>
+<p class="msg" id="rdMsg" role="status" aria-live="polite"></p>
+</form>
+</div>
+</div></section>
+<section class="band alt" id="iletisim" aria-labelledby="ctT"><div class="wrap"><div class="head"><p class="kicker">İletişim</p><h2 id="ctT">Atölyemize bekleriz</h2></div>
+<div class="contact"><div class="cinfo"><div class="facts" id="cfacts"></div></div><div class="map" id="map"></div></div>
+</div></section>
+</main>
+<footer><div class="wrap">
+<img src="assets/img/logo-oscar.png" alt="Oscar Garage" width="113" height="30">
+<nav aria-label="Alt menü"><a href="#hizmetler">Hizmetler</a><a href="ppf-kaplama.html">PPF Kaplama</a><a href="#yorumlar">Yorumlar</a><a href="#iletisim">İletişim</a><a id="ftIg" href="#" target="_blank" rel="noopener">Instagram</a></nav>
+<p id="ftCopy"></p>
+<p class="sig" id="ftSig"></p>
+</div></footer>
+<a class="wa-float hide" id="waFloat" data-wa="Merhaba, bilgi almak istiyorum." href="#iletisim" target="_blank" rel="noopener" aria-label="WhatsApp ile yazın"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg><span>WhatsApp</span></a>
+<script src="assets/js/site.js" defer></script>
+</body>
+</html>

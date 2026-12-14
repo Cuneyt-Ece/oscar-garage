@@ -1,0 +1,289 @@
+{
+  "site": {
+    "name": "Oscar Garage",
+    "tagline": "PPF Kaplama Merkezi",
+    "slogan": "Renk değiştirir, boyayı korur.",
+    "phone": "0533 141 58 98",
+    "whatsapp": "905331415898",
+    "email": "info@oscargarage.com.tr",
+    "web": "www.oscargarage.com.tr",
+    "address": "Sümer, İzmir Blv. No:26, 20100 Merkezefendi / Denizli",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Oscar+Garage+S%C3%BCmer+%C4%B0zmir+Blv.+No%3A26+Merkezefendi+Denizli",
+    "mapsEmbed": "https://www.google.com/maps?q=S%C3%BCmer%2C+%C4%B0zmir+Blv.+No%3A26%2C+20100+Merkezefendi%2FDenizli&output=embed",
+    "instagram": "https://www.instagram.com/oscargaragedenizli",
+    "instagramHandle": "@oscargaragedenizli",
+    "googleReviewsUrl": "https://www.google.com/maps/search/?api=1&query=Oscar+Garage+Denizli",
+    "hours": [
+      {
+        "days": "Pazartesi – Cumartesi",
+        "time": "08:30 – 18:30"
+      },
+      {
+        "days": "Pazar",
+        "time": "Kapalı"
+      }
+    ],
+    "seoTitle": "Oscar Garage | Denizli PPF Kaplama Merkezi",
+    "seoDescription": "Denizli Merkezefendi'de COLIN PPF ile şeffaf, mat ve renkli boya koruma filmi uygulaması, renk değişimi ve detaylı bakım. Randevu için WhatsApp: 0533 141 58 98.",
+    "announcement": {
+      "on": false,
+      "text": ""
+    },
+    "footerNote": "Created by eCe Studio"
+  },
+  "hero": {
+    "title": "Boyanız için görünmez kalkan",
+    "text": "Oscar Garage, Denizli'de aracınızın boyasını taş, çizik ve güneşe karşı PPF ile koruyan, isterseniz rengini tamamen değiştiren kaplama merkezidir."
+  },
+  "why": [
+    {
+      "title": "COLIN PPF filmleri",
+      "text": "Covestro, Lubrizol ve Argotec ana malzemeli, kendini onaran ve su itici üst katmanlı film serileriyle çalışıyoruz."
+    },
+    {
+      "title": "Seri numaralı garanti kartı",
+      "text": "COLIN uygulamaları, üretici güvencesini taşıyan seri numaralı garanti kartıyla kayıt altına alınır."
+    },
+    {
+      "title": "Kapalı ve temiz uygulama alanı",
+      "text": "Film tozdan ve rüzgârdan uzakta, ışıklandırılmış atölyemizde uygulanır."
+    },
+    {
+      "title": "Aracınıza özel kesim",
+      "text": "Her panel aracınızın ölçüsüne göre kesilir, kenarlar mümkün olan her yerde içeri sarılır."
+    }
+  ],
+  "services": [
+    {
+      "id": "seffaf-ppf",
+      "icon": "shield",
+      "title": "Şeffaf PPF Kaplama",
+      "short": "Fabrika boyasını taş, çizik ve kuş pisliğine karşı görünmez bir filmle korur.",
+      "body": "Aracın tamamına ya da en çok darbe alan bölgelerine (kaput, tampon, çamurluk, ayna, kapı kolu içleri) şeffaf TPU film uygulanır. Film, boyanın rengini ve parlaklığını değiştirmeden yüzeyi korur; ince çizikler güneş ya da ılık su ile kendiliğinden kapanır.",
+      "price": "Araç modeline göre fiyat için WhatsApp'tan yazın."
+    },
+    {
+      "id": "mat-ppf",
+      "icon": "matte",
+      "title": "Mat PPF Kaplama",
+      "short": "Parlak boyayı saten-mat bir görünüme çevirir, aynı zamanda korur.",
+      "body": "COLIN Pro Super Matte gibi mat filmlerle aracın parlak boyası, boya yapmadan mat görünüme kavuşur. Film söküldüğünde orijinal parlak boya olduğu gibi ortaya çıkar.",
+      "price": "Fiyat için WhatsApp'tan yazın."
+    },
+    {
+      "id": "renk-degisimi",
+      "icon": "palette",
+      "title": "Renkli PPF ve Renk Değişimi",
+      "short": "Aracın rengini boya yapmadan değiştirin; sitemizdeki katalogdan rengini seçin.",
+      "body": "Renkli PPF ve kaplama filmleriyle aracın rengi tamamen değiştirilebilir. Saten, mat, krom ve karbon desen seçenekleri vardır. Renk değişikliği yapılan araçlarda yeni rengin ruhsata işlenmesi gerekir; bu konuda sizi yönlendiririz.",
+      "price": "Renk ve araca göre fiyat için WhatsApp'tan yazın."
+    },
+    {
+      "id": "kismi-ppf",
+      "icon": "front",
+      "title": "Ön Paket (Kısmi PPF)",
+      "short": "Taş darbelerinin en çok geldiği ön bölgeyi uygun maliyetle korur.",
+      "body": "Ön tampon, kaput, çamurluklar, aynalar ve farlar gibi yoldan gelen taşın ilk çarptığı yüzeylere PPF uygulanır. Uzun yol yapan araçlar için en çok tercih edilen pakettir.",
+      "price": "Fiyat için WhatsApp'tan yazın."
+    },
+    {
+      "id": "parca-ppf",
+      "icon": "parts",
+      "title": "Parça Kaplama",
+      "short": "Kapı kolu içleri, bagaj eşiği, piano black iç trimler ve ekranlar.",
+      "body": "Tırnak izi alan kapı kolu içleri, yükleme sırasında çizilen bagaj eşiği, kolay çizilen parlak siyah iç trimler ve multimedya ekranları gibi parçalara ayrı ayrı koruyucu film uygulanır.",
+      "price": "Fiyat için WhatsApp'tan yazın."
+    },
+    {
+      "id": "detay-bakim",
+      "icon": "sparkle",
+      "title": "Detaylı Bakım",
+      "short": "Kaplama öncesi ve sonrası yıkama, pasta-cila ve iç temizlik.",
+      "body": "Kaplama öncesinde boya yüzeyi detaylı yıkanır, kir ve demir tozlarından arındırılır, gerekiyorsa pasta-cila ile düzeltilir. Kaplamalı araçlar için periyodik bakım yıkaması da yapıyoruz.",
+      "price": "Fiyat için WhatsApp'tan yazın."
+    }
+  ],
+  "products": [
+    {
+      "name": "COLIN Pro Plus 210",
+      "img": "assets/img/colin-pro-plus-210.jpg",
+      "finish": "Parlak (şeffaf)",
+      "base": "Lubrizol (ABD)",
+      "adhesive": "Ashland (ABD)",
+      "micron": "210",
+      "thickness": "8,5",
+      "features": [
+        "Anında kendini onaran üst kaplama",
+        "Su itici (hidrofobik) üst kaplama"
+      ]
+    },
+    {
+      "name": "COLIN Pro Covestro",
+      "img": "assets/img/colin-pro-covestro.jpg",
+      "finish": "Parlak (şeffaf)",
+      "base": "Covestro (Almanya)",
+      "adhesive": "Ashland (ABD)",
+      "micron": "210",
+      "thickness": "8,5",
+      "features": [
+        "Kendini onaran üst kaplama",
+        "Su itici (hidrofobik) üst kaplama"
+      ]
+    },
+    {
+      "name": "COLIN Pro Super Matte",
+      "img": "assets/img/colin-pro-super-matte.jpg",
+      "finish": "Mat",
+      "base": "Argotec (ABD)",
+      "adhesive": "Ashland (ABD)",
+      "micron": "190",
+      "thickness": "7,5",
+      "features": [
+        "Kendini onaran üst kaplama",
+        "Su itici (hidrofobik) üst kaplama"
+      ]
+    },
+    {
+      "name": "COLIN Pro Gloss Black",
+      "img": "assets/img/colin-pro-gloss-black.jpg",
+      "finish": "Parlak siyah",
+      "base": "Argotec (ABD)",
+      "adhesive": "Ashland (ABD)",
+      "micron": "190",
+      "thickness": "7,5",
+      "features": [
+        "Kendini onaran üst kaplama",
+        "Su itici (hidrofobik) üst kaplama"
+      ]
+    }
+  ],
+  "warranty": {
+    "title": "Garanti değil, güvenin kendisi",
+    "text": "COLIN uygulamalarında aracınız, üretici güvencesini taşıyan seri numaralı garanti kartıyla kayıt altına alınır. Seri numarası; ürünün orijinalliğini ve uygulamanın profesyonelce yapıldığını gösterir. Garanti süresi ve kapsamı seçtiğiniz film serisine göre değişir ve kartınızda yazar.",
+    "img": "assets/img/colin-garanti.jpg"
+  },
+  "ppf": {
+    "title": "PPF kaplama nedir?",
+    "intro": "PPF (Paint Protection Film), aracın boyasının üzerine yapıştırılan, şeffaf ya da renkli, esnek bir poliüretan (TPU) filmdir. Taş darbelerini, ince çizikleri, kuş pisliği ve ağaç reçinesi gibi lekeleri boyaya ulaşmadan önce karşılar. Boya yapılmadığı için aracın orijinalliği bozulmaz; film söküldüğünde fabrika boyası olduğu gibi altından çıkar.",
+    "protects": [
+      "Yoldan sıçrayan taş ve çakıl darbeleri",
+      "Yıkama, fırça ve sürtünmeden kaynaklı ince çizikler (hare)",
+      "Kuş pisliği, ağaç reçinesi ve böcek kalıntılarının asidik etkisi",
+      "Güneşin UV ışınlarına bağlı solma ve matlaşma",
+      "Kapı kolu içinde tırnak izleri, bagaj eşiğinde yükleme çizikleri",
+      "Otopark sürtmeleri gibi hafif temaslar"
+    ],
+    "layers": [
+      {
+        "title": "PET koruyucu taşıyıcı film",
+        "text": "Üretim ve taşıma sırasında üst yüzeyi korur, uygulamada sökülür."
+      },
+      {
+        "title": "Şeffaf, kendini onaran üst kaplama",
+        "text": "İnce çizikler ısıyla (güneş, ılık su) kendiliğinden kapanır; su iter, kir tutmaz."
+      },
+      {
+        "title": "Nano seramik pigment katmanı",
+        "text": "Mat ve renkli serilerde rengi ve yüzey görünümünü veren katmandır."
+      },
+      {
+        "title": "Alifatik TPU ana taşıyıcı katman",
+        "text": "Darbeyi emen, esnek ve sararmaya dirençli asıl koruma katmanıdır."
+      },
+      {
+        "title": "Basınca duyarlı yapışkan katman",
+        "text": "Boyaya zarar vermeden tutunur, doğru sökümde iz bırakmaz."
+      },
+      {
+        "title": "PET ayırıcı (sökülebilir) film",
+        "text": "Yapışkanı korur, uygulama anında sökülür."
+      }
+    ],
+    "steps": [
+      {
+        "title": "Ön görüşme ve keşif",
+        "text": "Aracınızı birlikte inceler, hangi film ve hangi bölgelerin kaplanacağını belirleriz."
+      },
+      {
+        "title": "Detaylı yıkama ve dekontaminasyon",
+        "text": "Boya kir, yağ, zift ve demir tozlarından tamamen arındırılır."
+      },
+      {
+        "title": "Boya kontrolü ve düzeltme",
+        "text": "Gerekirse pasta-cila ile çizikler giderilir; film, boyadaki kusuru da altına hapseder."
+      },
+      {
+        "title": "Kesim",
+        "text": "Film, aracınızın paneline göre kesilir; uygun yerlerde kenar payı bırakılır."
+      },
+      {
+        "title": "Uygulama",
+        "text": "Film kaydırıcı solüsyonla yerine oturtulur, sıvı ve hava rakleyle dışarı alınır."
+      },
+      {
+        "title": "Kenar sarma ve son kontrol",
+        "text": "Kenarlar mümkün olan yerlerde içeri sarılır, tüm paneller ışık altında kontrol edilir."
+      },
+      {
+        "title": "Teslim ve garanti kartı",
+        "text": "Bakım önerileriyle birlikte aracınızı ve seri numaralı garanti kartınızı teslim ederiz."
+      }
+    ],
+    "care": [
+      "Uygulamadan sonraki ilk 7 gün aracı yıkatmayın; film bu sürede tam oturur.",
+      "İlk günlerde görülebilen küçük su kabarcıkları birkaç gün içinde kendiliğinden kaybolur.",
+      "Fırçalı otomatik yıkamalar yerine elle ya da temassız yıkamayı tercih edin.",
+      "Basınçlı suyu film kenarlarına yakından ve dik açıyla tutmayın.",
+      "pH nötr şampuan kullanın; çözücü, aşındırıcı pasta ve sert kimyasallardan kaçının.",
+      "Kuş pisliği ve reçineyi beklemeden ıslak bir mikrofiber bezle temizleyin."
+    ],
+    "faq": [
+      {
+        "q": "PPF boyaya zarar verir mi?",
+        "a": "Hayır. Kaliteli PPF, orijinal fabrika boyasına zarar vermeden uygulanır ve doğru yöntemle sökülür. Daha önce boya görmüş ya da zayıf boyalı parçalarda uygulama öncesi kontrol yaparız."
+      },
+      {
+        "q": "Film sararır mı?",
+        "a": "COLIN filmlerinin ana katmanı alifatik TPU'dur ve sararmaya dirençlidir. Garanti kapsamı ve süresi seçilen seriye göre garanti kartında belirtilir."
+      },
+      {
+        "q": "Kaplama ne kadar sürer?",
+        "a": "Ön paket genellikle 1 gün, tam kaplama araca göre 2–4 gün sürer. Kesin süreyi aracı gördükten sonra söyleriz."
+      },
+      {
+        "q": "Kaplama dışarıdan belli olur mu?",
+        "a": "Şeffaf PPF yakından bakıldığında bile zor fark edilir. Kenarların büyük kısmı içeri sarıldığı için görünür çizgi minimumdadır."
+      },
+      {
+        "q": "Kaplamalı araç cilalanır mı?",
+        "a": "Filmin üst katmanı zaten parlak ve su iticidir; aşındırıcı pasta gerekmez. Film uyumlu seramik ya da sprey bakım ürünleri kullanılabilir."
+      },
+      {
+        "q": "Renk değiştirdiğimde ruhsat işlemi gerekir mi?",
+        "a": "Aracın rengi ruhsattakinden farklı görünüyorsa yeni rengin ruhsata işlenmesi gerekir. Şeffaf PPF'de böyle bir işlem gerekmez."
+      },
+      {
+        "q": "İkinci el araca PPF yapılır mı?",
+        "a": "Evet. Uygulama öncesi boya kontrolü ve gerekirse pasta-cila ile yüzey düzeltilir, ardından film uygulanır."
+      }
+    ]
+  },
+  "google": {
+    "rating": "",
+    "count": "",
+    "reviews": []
+  },
+  "colors": [],
+  "mascot": {
+    "title": "Tanışın: Oscar",
+    "text": "Oscar bir bukalemun; renk değiştirmeyi ondan iyi bilen yok. O yüzden atölyemizin yüzü o. Aracınıza şeffaf film çekerken de rengini baştan değiştirirken de rakelini kapıp yanımıza geliyor. Ona dokunun, size bir ipucu versin.",
+    "tips": [
+      "PPF çekilen aracı ilk 7 gün yıkatmayın; film yerine otursun.",
+      "Yıkamada basınçlı suyu film kenarlarına çok yaklaştırmayın.",
+      "Kuş pisliğini bekletmeyin; yumuşak, ıslak bir bezle hemen alın.",
+      "Filmdeki ince çizikler güneşte ya da ılık suyla kendiliğinden kapanır.",
+      "Rengini mi değiştirmek istiyorsunuz? Boyaya dokunmadan yaparız!",
+      "Randevu için WhatsApp’tan yazın, gerisini biz hallederiz."
+    ]
+  }
+}
