@@ -157,20 +157,20 @@ html,body{margin:0;background:#07090c;color:var(--ink);font:16px/1.55 Inter,syst
 .tab{flex:1;min-height:44px;border-radius:22px;border:1px solid #273244;background:transparent;color:#9fb0c6;font:600 14px Inter,sans-serif;cursor:pointer}
 .tab[aria-selected=true]{background:#eaf4ff;color:#0c0f14;border-color:#eaf4ff}
 .list{overflow-y:auto;padding:0 18px 18px;flex:1}
-.grp{margin:14px 0 8px;font-size:12px;font-weight:700;color:#8fa0b6}
+.cgrp{margin:14px 0 8px;font-size:12px;font-weight:700;color:#8fa0b6}
 .sw{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:6px 8px;margin:0 0 4px;border-radius:12px;border:1px solid transparent;background:transparent;color:#E6EDF6;text-align:left;cursor:pointer;font:500 14px/1.3 Inter,sans-serif}
 .sw:hover{background:#121821}
 .sw[aria-pressed=true]{border-color:#FF7A1A;background:#16110c}
 .chip{flex:none;width:52px;height:38px;border-radius:8px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
 .sw small{display:block;color:#7f90a6;font-size:12px}
-.orig{margin:0 18px 18px;min-height:46px;border-radius:23px;border:1px solid #3a4a62;background:transparent;color:#E6EDF6;font:600 14px Inter,sans-serif;cursor:pointer}
+.orig{margin:0 18px calc(18px + env(safe-area-inset-bottom));min-height:46px;border-radius:23px;border:1px solid #3a4a62;background:transparent;color:#E6EDF6;font:600 14px Inter,sans-serif;cursor:pointer}
 .tab:focus-visible,.sw:focus-visible,.x:focus-visible,.orig:focus-visible{outline:3px solid #9ec5ff;outline-offset:2px}
-@media (max-width:600px){.cat{top:auto;left:0;width:100%;height:62vh;border-left:0;border-top:1px solid #1f2733;border-radius:18px 18px 0 0;transform:translateY(102%)}#pick{max-width:calc(100vw - 32px);top:68px;white-space:normal;text-align:center}}
+@media (max-width:600px){.orig{margin-bottom:64px}.cat{top:auto;left:0;width:100%;height:62vh;border-left:0;border-top:1px solid #1f2733;border-radius:18px 18px 0 0;transform:translateY(102%)}#pick{max-width:calc(100vw - 32px);top:68px;white-space:normal;text-align:center}}
 </style>
 <aside class="cat" id="cat" aria-label="Renk kataloğu" aria-hidden="true">
 <header><h2>Renk kataloğu</h2><button class="x" id="closeCat" type="button" aria-label="Kataloğu kapat">×</button></header>
 <p class="sub">Bir renk seç, araba o renkle kaplansın. Carlas USA kataloğundan.</p>
-<div class="tabs" role="tablist"><button class="tab" role="tab" aria-selected="true" data-t="chrome" type="button">Super Chrome</button><button class="tab" role="tab" aria-selected="false" data-t="carbon" type="button">Carbon Fiber</button><button class="tab" role="tab" aria-selected="false" data-t="custom" id="tabCustom" type="button" hidden>Özel</button></div>
+<div class="tabs" role="tablist"><button class="tab" role="tab" aria-selected="true" data-t="chrome" type="button">Super Chrome</button><button class="tab" role="tab" aria-selected="false" data-t="custom" id="tabCustom" type="button" hidden>Özel</button></div>
 <div class="list" id="list"></div>
 <button class="orig" id="orig" type="button">Orijinal renge dön</button>
 </aside>
@@ -272,8 +272,6 @@ addEventListener('resize',wallLayout);wallLayout();
 const CAT={chrome:[
  ['Satin Chrome',[['Begonia Red','TPULDM01','#9E1426'],['Marigold Gold','TPULDM03W','#B0860F'],['Nickel Alloy','TPULDM03L','#4C4A49'],['Emerald Green','TPULDM04','#0E9E8C'],['Nile Blue','TPULDM05','#2E3FD6'],['Sunset Orange','TPULDM12','#F0620F'],['Black','TPULDM06','#36322F'],['Light Black','TPULDM06L','#6A6664']]],
  ['Super Chrome',[['Bright Silver','TPUMLD08L','#B4B6BA'],['Grey Silver','TPUMLD08S','#8E9094'],['Metallic Silver','TPUMLD08','#A1A3A7'],['Begonia Red','TPULD01','#B4101E'],['Marigold Gold','TPULD03W','#BC8A0E'],['Nickel Alloy','TPULD03L','#2F2531'],['Emerald Green','TPULD04','#0B6E68'],['Nile Blue','TPULD05','#3322DA'],['Black','TPULD06','#08090B'],['Light Black','TPULD06L','#17181C'],['Bright Silver','TPULD08L','#A6A8AC'],['Grey Silver','TPULD08S','#7C7E82'],['Metallic Silver','TPULD08','#909296'],['Sunset Orange','TPULD12','#B8420B']]]
-],carbon:[
- ['Carbon Fiber Series',[['Carbon Fiber Frost Red','TPUTC01R','#5A0B12','f','#C2182C'],['Carbon Fiber Frost Silver','TPUTC08B','#232325','f','#C4C4C6'],['Straw Carbon Red','TPUTC01','#3E0A0F','f','#8C1622'],['Straw Carbon Silver','TPUTC08','#1C1C1E','f','#8E8E92'],['Metallic Carbon Fiber','TPUTC03','#3A3A3D','t'],['Metallic Light Gray Carbon Fiber','TPUTC03L','#6C6C70','t'],['5D Black Carbon Fiber','TPUTC06','#161618','t'],['5D Light Black Carbon Fiber','TPUTC06L','#2B2B2E','t'],['5D Carbon Fiber Black Rough Pattern','TPUTC06C','#1A1A1C','T'],['Water Cube Black','TPULF06','#171216','f','#3C2B37'],['Forged Carbon Black','TPUXK06D','#121214','f','#4C4C50'],['Camouflage Black','TPUCF06','#0E0E10','F','#5A5A5E'],['Auspicious Clouds Black','TPUXY06','#101012','F','#6C6C72'],['Matte 5D Carbon Fiber Black','TPUMTC06','#1C1C1E','tm'],['Matte Forged Carbon Black','TPUMXK06D','#1A1A1C','fm','#3E3E42'],['5D Carbon Fiber Black','N-TC06','#121214','t'],['Cloud Peak Stone','TPUAR09','#85878B','F','#BABCC0'],['Barbarian Flower Stone','TPUAR07','#9A9A9C','F','#CACACC']]]
 ]};
 const LREF={v1:.253,v2:.211,v3:.247,v4:.261,v5:.217,v6:.247};
 const hex=h=>[1,3,5].map(k=>parseInt(h.slice(k,k+2),16)/255);
@@ -285,10 +283,10 @@ function chipBg(c){const [col,,,p,fl]=[c[2],0,0,c[3],c[4]];
   return 'radial-gradient(circle at 30% 30%,'+fl+' 0 18%,transparent 19%),radial-gradient(circle at 70% 60%,'+fl+' 0 14%,transparent 15%),radial-gradient(circle at 45% 85%,'+fl+' 0 10%,transparent 11%),'+col}
 function renderList(t){
   const esc=x=>String(x).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
-  if(t==='custom'){q('list').innerHTML=CUSTOM.length?'<p class="grp">Özel renkler</p>'+CUSTOM.map(c=>{const id='c|'+c.id,on=sel&&sel.id===id,f=FIN[c.finish]||FIN.gloss;
+  if(t==='custom'){q('list').innerHTML=CUSTOM.length?'<p class="cgrp">Özel renkler</p>'+CUSTOM.map(c=>{const id='c|'+c.id,on=sel&&sel.id===id,f=FIN[c.finish]||FIN.gloss;
       return '<button class="sw" type="button" data-id="'+esc(id)+'" aria-pressed="'+on+'"><span class="chip" style="background:linear-gradient(135deg,rgba(255,255,255,.4),transparent 45%),'+esc(c.hex)+'"></span><span>'+esc(c.name)+'<small>'+esc((c.code?c.code+' · ':'')+f.l)+'</small></span></button>'}).join(''):'<p class="grp">Henüz özel renk eklenmedi.</p>';return}
   const _esc=x=>String(x).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
-  q('list').innerHTML=CAT[t].map(([g,items],gi)=>'<p class="grp">'+esc(g)+'</p>'+items.map((c,ii)=>{const id=t+'|'+gi+'|'+ii,on=sel&&sel.id===id;
+  q('list').innerHTML=CAT[t].map(([g,items],gi)=>'<p class="cgrp">'+esc(g)+'</p>'+items.map((c,ii)=>{const id=t+'|'+gi+'|'+ii,on=sel&&sel.id===id;
     return '<button class="sw" type="button" data-id="'+id+'" aria-pressed="'+on+'"><span class="chip" style="background:'+chipBg(c)+'"></span><span>'+esc(g==='Carbon Fiber Series'?c[0]:g+' '+c[0])+'<small>'+esc(c[1])+'</small></span></button>'}).join('')).join('');
 }
 const FIN={gloss:{spec:.8,pw:1.8,refl:.16,chrome:false,l:'Parlak'},satin:{spec:.55,pw:2.4,refl:.09,chrome:false,l:'Saten'},matte:{spec:.12,pw:4,refl:.03,chrome:false,l:'Mat'},chrome:{spec:1,pw:1.3,refl:.22,chrome:true,l:'Krom'}};
