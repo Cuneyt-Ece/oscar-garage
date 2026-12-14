@@ -356,7 +356,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&cat.classList.conta
 let n=0;const total=shots.length*2;
 const loadImg=src=>new Promise(r=>{const im=new Image();im.onload=()=>{n++;prog();r(im)};im.onerror=()=>{n++;prog();r(null)};im.src=src});
 function prog(){q('gate').textContent=n<total?'Yükleniyor… %'+Math.round(n/total*100):'Işıkları açmak için dokun'}
-Promise.all(shots.map((c,i)=>Promise.all([loadImg('assets/intro/'+c.dataset.v+'.jpg?v=3'),loadImg('assets/intro/'+c.dataset.v+'m.png?v=3')]).then(([im,mk])=>{
+Promise.all(shots.map((c,i)=>Promise.all([loadImg('assets/intro/'+c.dataset.v+'.jpg?v=4'),loadImg('assets/intro/'+c.dataset.v+'m.png?v=4')]).then(([im,mk])=>{
   const ctx=c.getContext('2d',{willReadFrequently:true});if(!im)return;ctx.drawImage(im,0,0,1920,1072);
   try{const img=ctx.getImageData(0,0,1920,1072);let mask=null;
     if(mk){const t=document.createElement('canvas');t.width=1920;t.height=1072;const tc=t.getContext('2d',{willReadFrequently:true});tc.drawImage(mk,0,0,1920,1072);const md=tc.getImageData(0,0,1920,1072).data;mask=new Uint8Array(1920*1072);for(let p=0;p<mask.length;p++)mask[p]=md[p*4]}
