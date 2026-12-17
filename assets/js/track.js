@@ -1,7 +1,7 @@
 // Oscar Garage – Google Ads dönüşüm takibi
 // Google Ads'ten gelen dönüşüm etiketlerini ('AW-XXXXXXXXX/xxxxxxxx') aşağıya yazın.
 (function(){
-  var ETIKET={whatsapp:'',telefon:'',randevu:''};
+  var ETIKET={whatsapp:'AW-18639366602/lvq9CMHNiM4dEMrT-LdF',telefon:'AW-18639366602/lvq9CMHNiM4dEMrT-LdF',randevu:'AW-18639366602/lvq9CMHNiM4dEMrT-LdF'};
   var OLAY={whatsapp:'whatsapp_tiklama',telefon:'telefon_tiklama',randevu:'randevu_formu'};
   function gonder(tur){
     try{
